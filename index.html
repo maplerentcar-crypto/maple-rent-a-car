@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maple Rent A Car | Daily, Weekly & Monthly Rental</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --red: #e11d48;
+      --red-dark: #be123c;
+      --line: #e2e8f0;
+      --dark-bg: #0b0f19;
+      --dark-card: #161b26;
+      --dark-input: #222836;
+      --dark-border: #2b3242;
+      --wa-green: #22c55e;
+      --wa-green-dark: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header: Transparent on Home top, Black on scroll */
+    header {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 13px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    header.scrolled {
+      background: var(--dark-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+    }
+
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      background: transparent;
+      transition: color 0.25s ease;
+    }
+    header.scrolled .logo-link { color: #ffffff; }
+
+    .logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1e293b;
+      flex-wrap: wrap;
+      transition: color 0.25s ease;
+    }
+    header.scrolled .nav-links { color: #cbd5e1; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active-link {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+    header.scrolled .nav-links a:hover,
+    header.scrolled .nav-links a.active-link {
+      color: #ffffff;
+      border-bottom-color: var(--red);
+    }
+
+    .btn-lang {
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--ink);
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    header.scrolled .btn-lang {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-lang:hover {
+      background: rgba(15, 23, 42, 0.12);
+    }
+    header.scrolled .btn-lang:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 55%, #be123c 100%);
+      color: #ffffff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn-red:hover { transform: translateY(-1px); box-shadow: 0 14px 26px rgba(225, 29, 72, 0.35); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.2s, border-color 0.2s, transform 0.16s;
+    }
+    .btn-outline:hover { background: #ffffff; border-color: var(--ink); transform: translateY(-1px); }
+
+    /* Large Hero Home Banner */
+    .banner-hero {
+      position: relative;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0f172a;
+      border-bottom: 1px solid var(--line);
+      padding-top: 68px;
+    }
+    .banner-hero img.bg-car {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 66% center;
+      z-index: 0;
+      transform: scale(1.02);
+    }
+    .banner-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0.93) 36%,
+        rgba(255, 255, 255, 0.24) 60%,
+        rgba(15, 23, 42, 0.14) 100%
+      );
+      z-index: 1;
+    }
+    html[dir="rtl"] .banner-hero::after {
+      background: linear-gradient(
+        270deg,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0.93) 36%,
+        rgba(255, 255, 255, 0.24) 60%,
+        rgba(15, 23, 42, 0.14) 100%
+      );
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 610px; padding: 68px 0; }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+    .banner-hero h1 {
+      font-size: clamp(42px, 5.6vw, 68px);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .banner-hero h1 .accent-word { color: var(--red); }
+    .banner-hero p.lead {
+      font-size: 17px;
+      color: #334155;
+      max-width: 520px;
+      margin-bottom: 26px;
+      line-height: 1.62;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+    .hero-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.24), rgba(15, 23, 42, 0.05));
+      max-width: 490px;
+      margin-bottom: 22px;
+    }
+    .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+    .stat-num { font-size: 32px; font-weight: 900; line-height: 1.1; color: var(--ink); }
+    .stat-num .red { color: var(--red); }
+    .stat-label { font-size: 13px; font-weight: 600; color: #475569; margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 54px 0; scroll-margin-top: 74px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .section-head h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 4px; }
+    .section-head p { font-size: 14px; color: var(--muted); }
+
+    /* Dark Fleet Section & Car Cards */
+    .fleet-dark-section {
+      background: var(--dark-bg);
+      color: #ffffff;
+      padding: 64px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .fleet-dark-section .section-head h2 { color: #ffffff; }
+    .fleet-dark-section .section-head p { color: #94a3b8; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .car-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .car-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(2, 6, 23, 0.55);
+      border-color: rgba(225, 29, 72, 0.55);
+    }
+
+    /* Uniform image frame across all cars */
+    .car-img-wrap {
+      width: 100%;
+      height: 190px;
+      background: #111622;
+      border-bottom: 1px solid var(--dark-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+    .car-card img {
+      width: 100%;
+      height: 100%;
+      max-width: 250px;
+      max-height: 158px;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .car-body { padding: 16px; }
+    .car-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .car-cat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fb7185;
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .car-seat-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: var(--dark-input);
+      border: 1px solid var(--dark-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .car-title { font-size: 18px; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
+    .car-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+    .price-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .price-cell { background: var(--dark-input); border: 1px solid var(--dark-border); border-radius: 10px; padding: 8px 6px; }
+    .price-cell span { display: block; font-size: 11px; color: #94a3b8; }
+    .price-cell strong { font-size: 13.5px; color: #ffffff; }
+    .price-cell.best { background: rgba(225, 29, 72, 0.14); border-color: rgba(225, 29, 72, 0.45); }
+    .price-cell.best strong { color: #fb7185; }
+    .car-footer { padding: 0 16px 16px; }
+    .car-footer a { width: 100%; }
+
+    /* Dark Services Section */
+    .services-dark-section {
+      background: var(--dark-bg);
+      color: #ffffff;
+      padding: 64px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .services-dark-section .section-head h2 { color: #ffffff; }
+    .services-dark-section .section-head p { color: #94a3b8; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(225, 29, 72, 0.55);
+    }
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      color: #fb7185;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+    .service-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #ffffff; }
+    .service-card p { font-size: 13.5px; color: #94a3b8; line-height: 1.55; }
+
+    /* Corporate Concierge Block inside Services */
+    .concierge-box {
+      margin-top: 34px;
+      background: rgba(22, 27, 38, 0.72);
+      border: 1px solid var(--dark-border);
+      border-radius: 18px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .concierge-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fb7185;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .concierge-kicker::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--red);
+      display: inline-block;
+    }
+    .concierge-box h3 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .concierge-box p {
+      font-size: 14.5px;
+      color: #94a3b8;
+      margin-bottom: 22px;
+      max-width: 470px;
+    }
+    .concierge-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .concierge-mini-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      padding: 18px;
+      transition: border-color 0.2s ease;
+    }
+    .concierge-mini-card:hover { border-color: rgba(225, 29, 72, 0.5); }
+    .concierge-mini-icon {
+      color: #fb7185;
+      font-size: 18px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .concierge-mini-card strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Dark About Us Section */
+    .about-dark-section {
+      background: var(--dark-bg);
+      color: #ffffff;
+      padding: 64px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .about-dark-section .section-head h2 { color: #ffffff; }
+    .about-dark-section .section-head p { color: #94a3b8; }
+
+    .about-box {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .about-badge {
+      display: inline-block;
+      background: rgba(225, 29, 72, 0.14);
+      color: #fb7185;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .about-box h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+    .about-box p {
+      color: #cbd5e1;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .about-list {
+      list-style: none;
+      margin-top: 8px;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .highlight-item {
+      background: var(--dark-input);
+      border: 1px solid var(--dark-border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .highlight-item strong { display: block; font-size: 17px; color: #ffffff; margin-bottom: 2px; }
+    .highlight-item span { font-size: 12.5px; color: #94a3b8; }
+
+    /* Dark Contact Section (Form + Info Cards + Map) */
+    .contact-dark-section {
+      background: var(--dark-bg);
+      color: #ffffff;
+      padding: 64px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .contact-dark-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .inquiry-panel {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-row-2 .form-group {
+      margin-bottom: 0;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 7px;
+    }
+    .form-control {
+      width: 100%;
+      background: var(--dark-input);
+      border: 1px solid var(--dark-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+    }
+    textarea.form-control {
+      min-height: 112px;
+      resize: vertical;
+    }
+    .btn-submit-full {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 13px;
+      border-radius: 10px;
+      margin-top: 4px;
+    }
+
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dark-info-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .dark-info-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      color: #fb7185;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .dark-info-label {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+    .dark-info-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .dark-info-val:hover { color: #fb7185; }
+
+    .map-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--dark-border);
+      background: var(--dark-card);
+      height: 225px;
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: invert(92%) hue-rotate(180deg) contrast(95%);
+    }
+    .map-open-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 2;
+      transition: background 0.2s;
+    }
+    html[dir="rtl"] .map-open-btn {
+      left: auto;
+      right: 12px;
+    }
+    .map-open-btn:hover { background: var(--red); border-color: var(--red); }
+
+    /* Direct WhatsApp Floating Button & Instant Chat Box */
+    .wa-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 60;
+      background: linear-gradient(135deg, #25d366 0%, var(--wa-green-dark) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.42);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    html[dir="rtl"] .wa-fab {
+      right: auto;
+      left: 22px;
+    }
+    .wa-fab:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(22, 163, 74, 0.55);
+    }
+
+    .wa-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .wa-modal-backdrop.open { display: flex; }
+
+    .wa-modal {
+      width: 100%;
+      max-width: 430px;
+      background: var(--dark-card);
+      color: #ffffff;
+      border: 1px solid var(--dark-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .wa-modal-header {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .wa-modal-header h3 { font-size: 16px; font-weight: 800; color: #ffffff; }
+    .wa-modal-header p { font-size: 12px; color: rgba(255, 255, 255, 0.9); }
+    .wa-close-btn {
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .wa-modal-body { padding: 20px; }
+    .btn-wa-send {
+      width: 100%;
+      background: linear-gradient(135deg, #25d366 0%, var(--wa-green-dark) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.3);
+    }
+    .btn-wa-send:hover { filter: brightness(1.06); }
+
+    footer {
+      background: #060911;
+      color: #94a3b8;
+      padding: 24px 0;
+      text-align: center;
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    footer a { color: #fda4af; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .contact-dark-grid,
+      .concierge-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .about-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .banner-hero { min-height: 540px; }
+      .banner-hero::after {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.96) 0%,
+          rgba(255, 255, 255, 0.86) 58%,
+          rgba(255, 255, 255, 0.25) 100%
+        );
+      }
+      html[dir="rtl"] .banner-hero::after {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.96) 0%,
+          rgba(255, 255, 255, 0.86) 58%,
+          rgba(255, 255, 255, 0.25) 100%
+        );
+      }
+      .hero-stats { gap: 24px; }
+    }
+    @media (max-width: 600px) {
+      .form-row-2,
+      .concierge-mini-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="home">
+
+  <header id="mainHeader">
+    <div class="container nav">
+      <a href="#home" class="logo-link" title="Maple Rent A Car">
+        <img src="maple_logo-removebg-preview.png" alt="Maple Rent A Car" class="logo-img" />
+        <span data-i18n="brandName">MAPLE RENT A CAR</span>
+      </a>
+
+      <nav class="nav-links" id="topNav">
+        <a href="#home" class="active-link" data-nav="home" data-i18n="navHome">Home</a>
+        <a href="#fleet" data-nav="fleet" data-i18n="navFleet">Our Fleet</a>
+        <a href="#services" data-nav="services" data-i18n="navServices">Services</a>
+        <a href="#about" data-nav="about" data-i18n="navAbout">About Us</a>
+        <a href="#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-lang" id="langToggleBtn" title="Switch Language">&#127760; عربي</button>
+        <button type="button" class="btn-red open-wa-modal" data-i18n="bookNow">Book Now</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="banner-hero">
+    <img class="bg-car" src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1600&q=85" alt="Nissan Patrol SUV" />
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-kicker" data-i18n="heroKicker">&mdash; MAPLE RENT A CAR &bull; UAE</div>
+        <h1 data-i18n-html="heroTitle">DRIVE <span class="accent-word">SMARTER</span> EVERY DAY</h1>
+        <p class="lead" data-i18n="heroLead">Reliable, affordable, and well-maintained vehicles for daily, weekly, and monthly rental with instant WhatsApp support.</p>
+
+        <div class="hero-actions">
+          <a href="#fleet" class="btn-red" data-i18n="exploreFleet">Explore Fleet &gt;</a>
+          <button type="button" class="btn-outline open-wa-modal" data-i18n="getQuote">&#128172; WhatsApp Message</button>
+        </div>
+
+        <div class="hero-divider"></div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">150<span class="red">+</span></div>
+            <div class="stat-label" data-i18n="statVehicles">Vehicles</div>
+          </div>
+          <div>
+            <div class="stat-num">24/7</div>
+            <div class="stat-label" data-i18n="statSupport">Support</div>
+          </div>
+          <div>
+            <div class="stat-num">5<span class="red">&#9733;</span></div>
+            <div class="stat-label" data-i18n="statService">Service</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Fleet Section -->
+  <section id="fleet" class="fleet-dark-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="fleetTitle">Our Fleet</h2>
+          <p data-i18n="fleetSubtitle">Filter by Sedan, SUV, 7 Seater, or Economy</p>
+        </div>
+
+        <div class="filters" id="typeFilters">
+          <button type="button" class="filter-btn active" data-type="all" data-i18n="filterAll">All</button>
+          <button type="button" class="filter-btn" data-type="sedan" data-i18n="filterSedan">Sedan</button>
+          <button type="button" class="filter-btn" data-type="suv" data-i18n="filterSuv">SUV</button>
+          <button type="button" class="filter-btn" data-type="7seater" data-i18n="filter7Seater">7 Seater</button>
+          <button type="button" class="filter-btn" data-type="economy" data-i18n="filterEconomy">Economy</button>
+        </div>
+      </div>
+
+      <div class="cars-grid" id="carsGrid">
+        <!-- 1. Hyundai Elantra 2025 -->
+        <div class="car-card" data-category="sedan" data-seats="5">
+          <div>
+            <div class="car-img-wrap">
+              <img src="elantra-removebg-preview.png" alt="Hyundai Elantra 2025" data-fallbacks="elantra.png,elantra.jpg,elantra.jpeg" />
+            </div>
+            <div class="car-body">
+              <div class="car-badges">
+                <span class="car-cat" data-i18n="catSedan">Sedan</span>
+                <span class="car-seat-pill" data-i18n="seats5">5 Seats</span>
+              </div>
+              <div class="car-title" data-i18n="carElantra">Hyundai Elantra 2025</div>
+              <div class="car-meta"><span data-i18n="seats5">5 Seats</span><span>&bull;</span><span data-i18n="transAuto">Auto</span><span>&bull;</span><span>1.6 L</span></div>
+              <div class="price-strip">
+                <div class="price-cell"><span data-i18n="rateDaily">Daily</span><strong>AED 140</strong></div>
+                <div class="price-cell"><span data-i18n="rateWeekly">Weekly</span><strong>AED 120</strong></div>
+                <div class="price-cell best"><span data-i18n="rateMonthly">Monthly</span><strong>AED 90</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="car-footer">
+            <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20Hyundai%20Elantra%202025" class="btn-red" data-i18n="reserveNow">Reserve Now</a>
+          </div>
+        </div>
+
+        <!-- 2. Nissan Sentra 2024 -->
+        <div class="car-card" data-category="sedan" data-seats="5">
+          <div>
+            <div class="car-img-wrap">
+              <img src="sentra-removebg-preview.png" alt="Nissan Sentra 2024" data-fallbacks="sentra.jpg,sentra.png" />
+            </div>
+            <div class="car-body">
+              <div class="car-badges">
+                <span class="car-cat" data-i18n="catSedan">Sedan</span>
+                <span class="car-seat-pill" data-i18n="seats5">5 Seats</span>
+              </div>
+              <div class="car-title" data-i18n="carSentra">Nissan Sentra 2024</div>
+              <div class="car-meta"><span data-i18n="seats5">5 Seats</span><span>&bull;</span><span data-i18n="transAuto">Auto</span><span>&bull;</span><span>1.6 L</span></div>
+              <div class="price-strip">
+                <div class="price-cell"><span data-i18n="rateDaily">Daily</span><strong>AED 120</strong></div>
+                <div class="price-cell"><span data-i18n="rateWeekly">Weekly</span><strong>AED 100</strong></div>
+                <div class="price-cell best"><span data-i18n="rateMonthly">Monthly</span><strong>AED 80</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="car-footer">
+            <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20Nissan%20Sentra%202024" class="btn-red" data-i18n="reserveNow">Reserve Now</a>
+          </div>
+        </div>
+
+        <!-- 3. Mitsubishi Xpander 2025 -->
+        <div class="car-card" data-category="suv 7seater" data-seats="7">
+          <div>
+            <div class="car-img-wrap">
+              <img src="xpander-removebg-preview.png" alt="Mitsubishi Xpander 2025" data-fallbacks="xpander-removebg-preview.jpg,expander-removebg-preview.jpg,xpander.jpg,xpander.png" />
+            </div>
+            <div class="car-body">
+              <div class="car-badges">
+                <span class="car-cat" data-i18n="catSuv">SUV</span>
+                <span class="car-seat-pill" data-i18n="seats7">7 Seater</span>
+              </div>
+              <div class="car-title" data-i18n="carXpander">Mitsubishi Xpander 2025</div>
+              <div class="car-meta"><span data-i18n="seats7">7 Seats</span><span>&bull;</span><span data-i18n="transAuto">Auto</span><span>&bull;</span><span>1.5 L</span></div>
+              <div class="price-strip">
+                <div class="price-cell"><span data-i18n="rateDaily">Daily</span><strong>AED 150</strong></div>
+                <div class="price-cell"><span data-i18n="rateWeekly">Weekly</span><strong>AED 130</strong></div>
+                <div class="price-cell best"><span data-i18n="rateMonthly">Monthly</span><strong>AED 100</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="car-footer">
+            <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20Mitsubishi%20Xpander%202025" class="btn-red" data-i18n="reserveNow">Reserve Now</a>
+          </div>
+        </div>
+
+        <!-- 4. Mitsubishi ASX 2025 -->
+        <div class="car-card" data-category="suv" data-seats="5">
+          <div>
+            <div class="car-img-wrap">
+              <img src="asx-removebg-preview.png" alt="Mitsubishi ASX 2025" data-fallbacks="asx.png,asx.jpg,asx.jpeg" />
+            </div>
+            <div class="car-body">
+              <div class="car-badges">
+                <span class="car-cat" data-i18n="catSuv">SUV</span>
+                <span class="car-seat-pill" data-i18n="seats5">5 Seats</span>
+              </div>
+              <div class="car-title" data-i18n="carAsx">Mitsubishi ASX 2025</div>
+              <div class="car-meta"><span data-i18n="seats5">5 Seats</span><span>&bull;</span><span data-i18n="transAuto">Auto</span><span>&bull;</span><span>2.0 L</span></div>
+              <div class="price-strip">
+                <div class="price-cell"><span data-i18n="rateDaily">Daily</span><strong>AED 120</strong></div>
+                <div class="price-cell"><span data-i18n="rateWeekly">Weekly</span><strong>AED 100</strong></div>
+                <div class="price-cell best"><span data-i18n="rateMonthly">Monthly</span><strong>AED 80</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="car-footer">
+            <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20Mitsubishi%20ASX%202025" class="btn-red" data-i18n="reserveNow">Reserve Now</a>
+          </div>
+        </div>
+
+        <!-- 5. Toyota Corolla 2025 -->
+        <div class="car-card" data-category="sedan" data-seats="5">
+          <div>
+            <div class="car-img-wrap">
+              <img src="corolla-removebg-preview.png" alt="Toyota Corolla 2025" data-fallbacks="corolla.jpeg,corolla.jpg,corolla.png" />
+            </div>
+            <div class="car-body">
+              <div class="car-badges">
+                <span class="car-cat" data-i18n="catSedan">Sedan</span>
+                <span class="car-seat-pill" data-i18n="seats5">5 Seats</span>
+              </div>
+              <div class="car-title" data-i18n="carCorolla">Toyota Corolla 2025</div>
+              <div class="car-meta"><span data-i18n="seats5">5 Seats</span><span>&bull;</span><span data-i18n="transAuto">Auto</span><span>&bull;</span><span>1.6 L</span></div>
+              <div class="price-strip">
+                <div class="price-cell"><span data-i18n="rateDaily">Daily</span><strong>AED 120</strong></div>
+                <div class="price-cell"><span data-i18n="rateWeekly">Weekly</span><strong>AED 100</strong></div>
+                <div class="price-cell best"><span data-i18n="rateMonthly">Monthly</span><strong>AED 85</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="car-footer">
+            <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20Toyota%20Corolla%202025" class="btn-red" data-i18n="reserveNow">Reserve Now</a>
+          </div>
+        </div>
+
+        <!-- 6. Kia Pegas 2025 -->
+        <div class="car-card" data-category="sedan economy" data-seats="5">
+          <div>
+            <div class="car-img-wrap">
+              <img src="pegas-removebg-preview.png" alt="Kia Pegas 2025" data-fallbacks="pegas.png,pegas.jpg,pegas.jpeg" />
+            </div>
+            <div class="car-body">
+              <div class="car-badges">
+                <span class="car-cat" data-i18n="catSedanEcon">Sedan / Economy</span>
+                <span class="car-seat-pill" data-i18n="seats5">5 Seats</span>
+              </div>
+              <div class="car-title" data-i18n="carPegas">Kia Pegas 2025</div>
+              <div class="car-meta"><span data-i18n="seats5">5 Seats</span><span>&bull;</span><span data-i18n="transAuto">Auto</span><span>&bull;</span><span>1.4 L</span></div>
+              <div class="price-strip">
+                <div class="price-cell"><span data-i18n="rateDaily">Daily</span><strong>AED 90</strong></div>
+                <div class="price-cell"><span data-i18n="rateWeekly">Weekly</span><strong>AED 75</strong></div>
+                <div class="price-cell best"><span data-i18n="rateMonthly">Monthly</span><strong>AED 65</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="car-footer">
+            <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20Kia%20Pegas%202025" class="btn-red" data-i18n="reserveNow">Reserve Now</a>
+          </div>
+        </div>
+
+        <!-- 7. Nissan Sunny 2025 -->
+        <div class="car-card" data-category="sedan economy" data-seats="5">
+          <div>
+            <div class="car-img-wrap">
+              <img src="sunny-removebg-preview.png" alt="Nissan Sunny 2025" data-fallbacks="sunny.png,sunny.jpg,sunny.jpeg" />
+            </div>
+            <div class="car-body">
+              <div class="car-badges">
+                <span class="car-cat" data-i18n="catSedanEcon">Sedan / Economy</span>
+                <span class="car-seat-pill" data-i18n="seats5">5 Seats</span>
+              </div>
+              <div class="car-title" data-i18n="carSunny">Nissan Sunny 2025</div>
+              <div class="car-meta"><span data-i18n="seats5">5 Seats</span><span>&bull;</span><span data-i18n="transAuto">Auto</span><span>&bull;</span><span>1.5 L</span></div>
+              <div class="price-strip">
+                <div class="price-cell"><span data-i18n="rateDaily">Daily</span><strong>AED 85</strong></div>
+                <div class="price-cell"><span data-i18n="rateWeekly">Weekly</span><strong>AED 75</strong></div>
+                <div class="price-cell best"><span data-i18n="rateMonthly">Monthly</span><strong>AED 65</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="car-footer">
+            <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20Nissan%20Sunny%202025" class="btn-red" data-i18n="reserveNow">Reserve Now</a>
+          </div>
+        </div>
+
+        <!-- 8. Mitsubishi Attrage 2025 -->
+        <div class="car-card" data-category="sedan economy" data-seats="5">
+          <div>
+            <div class="car-img-wrap">
+              <img src="attrage-removebg-preview.png" alt="Mitsubishi Attrage 2025" data-fallbacks="attrage-removebg-preview.jpg,attrage-removebg-preview_2.jpg,attrage.jpg,attrage.png" />
+            </div>
+            <div class="car-body">
+              <div class="car-badges">
+                <span class="car-cat" data-i18n="catSedanEcon">Sedan / Economy</span>
+                <span class="car-seat-pill" data-i18n="seats5">5 Seats</span>
+              </div>
+              <div class="car-title" data-i18n="carAttrage">Mitsubishi Attrage 2025</div>
+              <div class="car-meta"><span data-i18n="seats5">5 Seats</span><span>&bull;</span><span data-i18n="transAuto">Auto</span><span>&bull;</span><span>1.2 L</span></div>
+              <div class="price-strip">
+                <div class="price-cell"><span data-i18n="rateDaily">Daily</span><strong>AED 85</strong></div>
+                <div class="price-cell"><span data-i18n="rateWeekly">Weekly</span><strong>AED 75</strong></div>
+                <div class="price-cell best"><span data-i18n="rateMonthly">Monthly</span><strong>AED 65</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="car-footer">
+            <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20Mitsubishi%20Attrage%202025" class="btn-red" data-i18n="reserveNow">Reserve Now</a>
+          </div>
+        </div>
+
+        <!-- 9. Mitsubishi Mirage 2024 -->
+        <div class="car-card" data-category="economy" data-seats="5">
+          <div>
+            <div class="car-img-wrap">
+              <img src="mirage-removebg-preview.png" alt="Mitsubishi Mirage 2024" data-fallbacks="mirage.jpg,mirage.png" />
+            </div>
+            <div class="car-body">
+              <div class="car-badges">
+                <span class="car-cat" data-i18n="catEcon">Economy</span>
+                <span class="car-seat-pill" data-i18n="seats5">5 Seats</span>
+              </div>
+              <div class="car-title" data-i18n="carMirage">Mitsubishi Mirage 2024</div>
+              <div class="car-meta"><span data-i18n="seats5">5 Seats</span><span>&bull;</span><span data-i18n="transAuto">Auto</span><span>&bull;</span><span>1.2 L</span></div>
+              <div class="price-strip">
+                <div class="price-cell"><span data-i18n="rateDaily">Daily</span><strong>AED 75</strong></div>
+                <div class="price-cell"><span data-i18n="rateWeekly">Weekly</span><strong>AED 65</strong></div>
+                <div class="price-cell best"><span data-i18n="rateMonthly">Monthly</span><strong>AED 50</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="car-footer">
+            <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20Mitsubishi%20Mirage%202024" class="btn-red" data-i18n="reserveNow">Reserve Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Services & Corporate Solutions Section -->
+  <section id="services" class="services-dark-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="servicesTitle">Our Services</h2>
+          <p data-i18n="servicesSubtitle">Flexible rental options for individuals, families, and businesses</p>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">&#128197;</div>
+          <h3 data-i18n="srvDailyTitle">Daily &amp; Weekly Rental</h3>
+          <p data-i18n="srvDailyDesc">Flexible short-term rentals perfect for tourists, visitors, and temporary transportation needs.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128467;</div>
+          <h3 data-i18n="srvMonthlyTitle">Monthly Rental</h3>
+          <p data-i18n="srvMonthlyDesc">Cost-effective monthly plans with competitive rates for extended stays and long-term needs.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#127970;</div>
+          <h3 data-i18n="srvCorpTitle">Corporate Solutions</h3>
+          <p data-i18n="srvCorpDesc">Tailored fleet management and rental programs for businesses of all sizes.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128273;</div>
+          <h3 data-i18n="srvLeaseTitle">Long-Term Leasing</h3>
+          <p data-i18n="srvLeaseDesc">Hassle-free long-term vehicle leasing with maintenance and support included.</p>
+        </div>
+      </div>
+
+      <div class="concierge-box">
+        <div>
+          <div class="concierge-kicker" data-i18n="conciergeKicker">THE CONCIERGE EXPERIENCE</div>
+          <h3 data-i18n="conciergeTitle">CORPORATE RENTAL SOLUTIONS</h3>
+          <p data-i18n="conciergeDesc">Professional fleet solutions with transparent pricing, dedicated account management, and priority service for your business. We understand that your business needs reliable transportation.</p>
+          <a href="#contact" class="btn-red" data-i18n="requestCallback">&#128222; REQUEST A CALLBACK</a>
+        </div>
+
+        <div class="concierge-mini-grid">
+          <div class="concierge-mini-card">
+            <span class="concierge-mini-icon">&#128100;</span>
+            <strong data-i18n="miniMgr">Dedicated Account Manager</strong>
+          </div>
+          <div class="concierge-mini-card">
+            <span class="concierge-mini-icon">&#128663;</span>
+            <strong data-i18n="miniFleet">Flexible Fleet Scaling</strong>
+          </div>
+          <div class="concierge-mini-card">
+            <span class="concierge-mini-icon">&#127911;</span>
+            <strong data-i18n="miniSupport">Priority 24/7 Support</strong>
+          </div>
+          <div class="concierge-mini-card">
+            <span class="concierge-mini-icon">&#128178;</span>
+            <strong data-i18n="miniRates">Transparent Corporate Rates</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark About Us Section -->
+  <section id="about" class="about-dark-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="aboutTitle">About Us</h2>
+          <p data-i18n="aboutSubtitle">Trusted vehicle rental service by Maple Rent A Car</p>
+        </div>
+      </div>
+
+      <div class="about-box">
+        <div>
+          <span class="about-badge" data-i18n="aboutBadge">Established June 2025</span>
+          <h3 data-i18n="aboutHeading">Driving Convenience &amp; Trust Since June 2025</h3>
+          <p data-i18n="aboutP1">Since opening our doors in June 2025, Maple Rent A Car has been dedicated to providing clean, dependable, and budget-friendly vehicles across the UAE for everyday commuters, families, visitors, and corporate clients.</p>
+          <p data-i18n="aboutP2">We focus on clear pricing, well-maintained cars, and fast WhatsApp and phone assistance so every journey starts smoothly.</p>
+          <ul class="about-list">
+            <li data-i18n="aboutLi1">&#10003; Started in June 2025 with a customer-first approach</li>
+            <li data-i18n="aboutLi2">&#10003; Economy, Sedan, SUV &amp; 7-Seater options available</li>
+            <li data-i18n="aboutLi3">&#10003; Flexible Daily, Weekly &amp; Monthly rental plans</li>
+          </ul>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <strong data-i18n="hl1Strong">June 2025</strong>
+            <span data-i18n="hl1Span">Company Founded</span>
+          </div>
+          <div class="highlight-item">
+            <strong data-i18n="hl2Strong">9+ Models</strong>
+            <span data-i18n="hl2Span">Sedan, SUV &amp; 7-Seater</span>
+          </div>
+          <div class="highlight-item">
+            <strong data-i18n="hl3Strong">24/7 Support</strong>
+            <span data-i18n="hl3Span">Call &amp; WhatsApp Ready</span>
+          </div>
+          <div class="highlight-item">
+            <strong data-i18n="hl4Strong">UAE Wide</strong>
+            <span data-i18n="hl4Span">Reliable Rental Care</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Contact & Location Section -->
+  <section id="contact" class="contact-dark-section">
+    <div class="container">
+      <div class="contact-dark-grid">
+        <!-- Left Inquiry Form -->
+        <form class="inquiry-panel" id="inquiryForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="fullName" data-i18n="lblName">Full Name *</label>
+              <input type="text" id="fullName" class="form-control" required placeholder="Your full name" data-i18n-placeholder="phName" />
+            </div>
+            <div class="form-group">
+              <label for="phoneNum" data-i18n="lblPhone">Phone Number *</label>
+              <input type="tel" id="phoneNum" class="form-control" required placeholder="+971 52 210 5957" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="emailAddr" data-i18n="lblEmail">Email Address</label>
+            <input type="email" id="emailAddr" class="form-control" placeholder="maplerentcar@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="inquiryType" data-i18n="lblType">Inquiry Type</label>
+            <select id="inquiryType" class="form-control">
+              <option value="General Inquiry" data-i18n="optGeneral">General Inquiry</option>
+              <option value="Daily & Weekly Rental" data-i18n="optDailyWeekly">Daily &amp; Weekly Rental</option>
+              <option value="Monthly Rental" data-i18n="optMonthly">Monthly Rental</option>
+              <option value="Corporate Solutions" data-i18n="optCorp">Corporate Solutions</option>
+              <option value="Long-Term Leasing" data-i18n="optLease">Long-Term Leasing</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="pickupDate" data-i18n="lblPickup">Pick-up Date</label>
+              <input type="date" id="pickupDate" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="returnDate" data-i18n="lblReturn">Return Date</label>
+              <input type="date" id="returnDate" class="form-control" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="messageBox" data-i18n="lblMessage">Your Message</label>
+            <textarea id="messageBox" class="form-control" placeholder="Tell us which car or rental plan you need..." data-i18n-placeholder="phMessage"></textarea>
+          </div>
+
+          <button type="submit" class="btn-red btn-submit-full" data-i18n="sendInquiry">SEND INQUIRY</button>
+        </form>
+
+        <!-- Right Info Cards + Map -->
+        <div class="info-stack">
+          <div class="dark-info-card">
+            <div class="dark-info-icon">&#128205;</div>
+            <div>
+              <div class="dark-info-label" data-i18n="infoOfficeLabel">Our Office</div>
+              <div class="dark-info-val" data-i18n="infoOfficeVal">Al Wijdani St - Central District - Al Nyadat - Abu Dhabi</div>
+            </div>
+          </div>
+
+          <div class="dark-info-card">
+            <div class="dark-info-icon">&#128222;</div>
+            <div>
+              <div class="dark-info-label" data-i18n="infoCallLabel">Call Us</div>
+              <a href="tel:+971522105957" class="dark-info-val">+971 52 210 5957</a>
+              <span style="color:#64748b; margin: 0 6px;">|</span>
+              <a href="tel:+971544365813" class="dark-info-val">+971 54 436 5813</a>
+            </div>
+          </div>
+
+          <div class="dark-info-card">
+            <div class="dark-info-icon">&#9993;</div>
+            <div>
+              <div class="dark-info-label" data-i18n="infoEmailLabel">Email Us</div>
+              <a href="mailto:maplerentcar@gmail.com" class="dark-info-val">maplerentcar@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="dark-info-card">
+            <div class="dark-info-icon">&#128172;</div>
+            <div>
+              <div class="dark-info-label" data-i18n="infoWaLabel">WhatsApp</div>
+              <a target="_blank" href="https://wa.me/971522105957?text=Hi%20Maple%20Rent%20A%20Car,%20I%20want%20to%20book%20a%20car" class="dark-info-val">+971 52 210 5957</a>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <a class="map-open-btn" target="_blank" href="https://maps.app.goo.gl/dMf7bdKkwTSerE717" data-i18n="openMaps">Open in Maps &#8599;</a>
+            <iframe
+              title="Maple Rent A Car Location"
+              src="https://maps.google.com/maps?q=Al%20Wijdani%20St%20Al%20Nyadat%20Abu%20Dhabi&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct WhatsApp Floating Button -->
+  <button type="button" class="wa-fab open-wa-modal" aria-label="Chat on WhatsApp">
+    <span>&#128172;</span>
+    <span data-i18n="waFabText">WhatsApp</span>
+  </button>
+
+  <!-- Direct WhatsApp Quick Message Modal -->
+  <div class="wa-modal-backdrop" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+    <div class="wa-modal">
+      <div class="wa-modal-header">
+        <div>
+          <h3 id="waModalTitle" data-i18n="waModalTitle">Direct WhatsApp Message</h3>
+          <p data-i18n="waModalSub">Instant reply • +971 52 210 5957</p>
+        </div>
+        <button type="button" class="wa-close-btn" id="waCloseBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <form class="wa-modal-body" id="waDirectForm">
+        <div class="form-group">
+          <label for="waName" data-i18n="waLblName">Your Name</label>
+          <input type="text" id="waName" class="form-control" placeholder="e.g. Tariq Ahmed" data-i18n-placeholder="waPhName" />
+        </div>
+
+        <div class="form-group">
+          <label for="waCarSelect" data-i18n="waLblCar">Select Car / Plan</label>
+          <select id="waCarSelect" class="form-control">
+            <option value="General Rental Inquiry">General Rental Inquiry</option>
+            <option value="Hyundai Elantra 2025">Hyundai Elantra 2025</option>
+            <option value="Nissan Sentra 2024">Nissan Sentra 2024</option>
+            <option value="Mitsubishi Xpander 2025 (7 Seater)">Mitsubishi Xpander 2025 (7 Seater)</option>
+            <option value="Mitsubishi ASX 2025">Mitsubishi ASX 2025</option>
+            <option value="Toyota Corolla 2025">Toyota Corolla 2025</option>
+            <option value="Kia Pegas 2025">Kia Pegas 2025</option>
+            <option value="Nissan Sunny 2025">Nissan Sunny 2025</option>
+            <option value="Mitsubishi Attrage 2025">Mitsubishi Attrage 2025</option>
+            <option value="Mitsubishi Mirage 2024">Mitsubishi Mirage 2024</option>
+            <option value="Monthly / Corporate Fleet">Monthly / Corporate Fleet</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="waMsgText" data-i18n="waLblMsg">Message *</label>
+          <textarea id="waMsgText" class="form-control" required data-i18n-placeholder="waPhMsg" placeholder="Hi Maple Rent A Car, please share availability and rate."></textarea>
+        </div>
+
+        <button type="submit" class="btn-wa-send" data-i18n="waSendBtn">&#128172; Send on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p data-i18n-html="footerText">Maple Rent A Car &bull; Since June 2025 &bull; <a href="mailto:maplerentcar@gmail.com">maplerentcar@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll -> black
+    const mainHeader = document.getElementById("mainHeader");
+    function handleHeaderScroll() {
+      if (window.scrollY > 40) {
+        mainHeader.classList.add("scrolled");
+      } else {
+        mainHeader.classList.remove("scrolled");
+      }
+    }
+    window.addEventListener("scroll", handleHeaderScroll, { passive: true });
+    handleHeaderScroll();
+
+    // Translations (English <-> Arabic)
+    const translations = {
+      ar: {
+        langBtn: "🌐 English",
+        brandName: "مابل لتأجير السيارات",
+        navHome: "الرئيسية",
+        navFleet: "أسطولنا",
+        navServices: "الخدمات",
+        navAbout: "من نحن",
+        navContact: "تواصل معنا",
+        bookNow: "احجز الآن",
+        heroKicker: "— مابل لتأجير السيارات • الإمارات",
+        heroTitle: 'قُد <span class="accent-word">بذكاء</span> كل يوم',
+        heroLead: "سيارات موثوقة واقتصادية ومصانة بعناية للإيجار اليومي والأسبوعي والشهري مع دعم فوري عبر واتساب.",
+        exploreFleet: "تصفح الأسطول >",
+        getQuote: "💬 رسالة واتساب",
+        statVehicles: "سيارة",
+        statSupport: "دعم متواصل",
+        statService: "خدمة ممتازة",
+        fleetTitle: "أسطولنا",
+        fleetSubtitle: "اختر حسب السيدان، الدفع الرباعي، 7 مقاعد، أو الاقتصادية",
+        filterAll: "الكل",
+        filterSedan: "سيدان",
+        filterSuv: "دفع رباعي",
+        filter7Seater: "7 مقاعد",
+        filterEconomy: "اقتصادية",
+        catSedan: "سيدان",
+        catSuv: "دفع رباعي",
+        catSedanEcon: "سيدان / اقتصادية",
+        catEcon: "اقتصادية",
+        seats5: "5 مقاعد",
+        seats7: "7 مقاعد",
+        transAuto: "أوتوماتيك",
+        rateDaily: "يومي",
+        rateWeekly: "أسبوعي",
+        rateMonthly: "شهري",
+        reserveNow: "احجز الآن",
+        carElantra: "هيونداي إلنترا 2025",
+        carSentra: "نيسان سنترا 2024",
+        carXpander: "ميتسوبيشي إكسباندر 2025",
+        carAsx: "ميتسوبيشي ASX 2025",
+        carCorolla: "تويوتا كورولا 2025",
+        carPegas: "كيا بيجاس 2025",
+        carSunny: "نيسان صني 2025",
+        carAttrage: "ميتسوبيشي أتراج 2025",
+        carMirage: "ميتسوبيشي ميراج 2024",
+        servicesTitle: "خدماتنا",
+        servicesSubtitle: "خيارات تأجير مرنة للأفراد والعائلات والشركات",
+        srvDailyTitle: "إيجار يومي وأسبوعي",
+        srvDailyDesc: "إيجار قصير الأمد مرن ومناسب للسياح والزوار واحتياجات التنقل المؤقتة.",
+        srvMonthlyTitle: "إيجار شهري",
+        srvMonthlyDesc: "باقات شهرية اقتصادية بأسعار تنافسية للإقامات الطويلة والاحتياجات المستمرة.",
+        srvCorpTitle: "حلول الشركات",
+        srvCorpDesc: "إدارة أساطيل وبرامج تأجير مخصصة للشركات بمختلف أحجامها.",
+        srvLeaseTitle: "تأجير طويل الأمد",
+        srvLeaseDesc: "تأجير سيارات طويل الأمد بدون تعقيدات مع الصيانة والدعم.",
+        conciergeKicker: "تجربة الكونسيرج",
+        conciergeTitle: "حلول تأجير الشركات",
+        conciergeDesc: "حلول أساطيل احترافية بأسعار واضحة وإدارة حسابات مخصصة وأولوية في الخدمة لأعمالك لضمان تنقل موثوق.",
+        requestCallback: "📞 اطلب معاودة اتصال",
+        miniMgr: "مدير حساب مخصص",
+        miniFleet: "توسيع مرن للأسطول",
+        miniSupport: "دعم ذو أولوية 24/7",
+        miniRates: "أسعار شركات واضحة",
+        aboutTitle: "من نحن",
+        aboutSubtitle: "خدمة تأجير سيارات موثوقة من مابل لتأجير السيارات",
+        aboutBadge: "تأسست في يونيو 2025",
+        aboutHeading: "راحة وثقة في القيادة منذ يونيو 2025",
+        aboutP1: "منذ انطلاقتنا في يونيو 2025، تلتزم مابل لتأجير السيارات بتوفير سيارات نظيفة وموثوقة وبأسعار مناسبة في جميع أنحاء الإمارات للموظفين والعائلات والزوار والشركات.",
+        aboutP2: "نركز على الأسعار الشفافة والسيارات الجيدة والرد السريع عبر واتساب والهاتف لتبدأ كل رحلة بسلاسة.",
+        aboutLi1: "✓ انطلقت في يونيو 2025 بنهج يضع العميل أولاً",
+        aboutLi2: "✓ خيارات اقتصادية وسيدان ودفع رباعي و7 مقاعد",
+        aboutLi3: "✓ خطط إيجار مرنة يومية وأسبوعية وشهرية",
+        hl1Strong: "يونيو 2025",
+        hl1Span: "تأسيس الشركة",
+        hl2Strong: "+9 موديلات",
+        hl2Span: "سيدان ودفع رباعي و7 مقاعد",
+        hl3Strong: "دعم 24/7",
+        hl3Span: "اتصال وواتساب جاهز",
+        hl4Strong: "جميع الإمارات",
+        hl4Span: "عناية موثوقة بالإيجار",
+        lblName: "الاسم الكامل *",
+        phName: "اكتب اسمك الكامل",
+        lblPhone: "رقم الهاتف *",
+        lblEmail: "البريد الإلكتروني",
+        lblType: "نوع الاستفسار",
+        optGeneral: "استفسار عام",
+        optDailyWeekly: "إيجار يومي وأسبوعي",
+        optMonthly: "إيجار شهري",
+        optCorp: "حلول الشركات",
+        optLease: "تأجير طويل الأمد",
+        lblPickup: "تاريخ الاستلام",
+        lblReturn: "تاريخ الإرجاع",
+        lblMessage: "رسالتك",
+        phMessage: "أخبرنا بالسيارة أو خطة الإيجار التي تحتاجها...",
+        sendInquiry: "إرسال الاستفسار",
+        infoOfficeLabel: "مكتبنا",
+        infoOfficeVal: "شارع الوجداني - المنطقة المركزية - النيادات - أبوظبي",
+        infoCallLabel: "اتصل بنا",
+        infoEmailLabel: "راسلنا عبر البريد",
+        infoWaLabel: "واتساب",
+        openMaps: "فتح في الخرائط ↗",
+        waFabText: "واتساب",
+        waModalTitle: "رسالة واتساب مباشرة",
+        waModalSub: "رد فوري • +971 52 210 5957",
+        waLblName: "اسمك",
+        waPhName: "مثال: طارق أحمد",
+        waLblCar: "اختر السيارة / الباقة",
+        waLblMsg: "الرسالة *",
+        waPhMsg: "مرحباً مابل لتأجير السيارات، يرجى إرسال التوفر والأسعار.",
+        waSendBtn: "💬 إرسال عبر واتساب",
+        footerText: 'مابل لتأجير السيارات • منذ يونيو 2025 • <a href="mailto:maplerentcar@gmail.com">maplerentcar@gmail.com</a>'
+      }
+    };
+
+    const defaultEnglish = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      defaultEnglish[el.getAttribute("data-i18n")] = el.textContent;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      defaultEnglish["html_" + el.getAttribute("data-i18n-html")] = el.innerHTML;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      defaultEnglish["ph_" + el.getAttribute("data-i18n-placeholder")] = el.getAttribute("placeholder");
+    });
+
+    let currentLang = "en";
+    const langBtn = document.getElementById("langToggleBtn");
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const isAr = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      langBtn.innerHTML = isAr ? translations.ar.langBtn : "&#127760; عربي";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (isAr && translations.ar[key] !== undefined) {
+          el.textContent = translations.ar[key];
+        } else if (defaultEnglish[key] !== undefined) {
+          el.textContent = defaultEnglish[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (isAr && translations.ar[key] !== undefined) {
+          el.innerHTML = translations.ar[key];
+        } else if (defaultEnglish["html_" + key] !== undefined) {
+          el.innerHTML = defaultEnglish["html_" + key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (isAr && translations.ar[key] !== undefined) {
+          el.setAttribute("placeholder", translations.ar[key]);
+        } else if (defaultEnglish["ph_" + key] !== undefined) {
+          el.setAttribute("placeholder", defaultEnglish["ph_" + key]);
+        }
+      });
+    }
+
+    langBtn.addEventListener("click", () => {
+      setLanguage(currentLang === "en" ? "ar" : "en");
+    });
+
+    // Direct WhatsApp Modal open/close & send
+    const waModal = document.getElementById("waModal");
+    const waCloseBtn = document.getElementById("waCloseBtn");
+    const waDirectForm = document.getElementById("waDirectForm");
+
+    document.querySelectorAll(".open-wa-modal").forEach(btn => {
+      btn.addEventListener("click", () => {
+        waModal.classList.add("open");
+      });
+    });
+
+    waCloseBtn.addEventListener("click", () => {
+      waModal.classList.remove("open");
+    });
+
+    waModal.addEventListener("click", e => {
+      if (e.target === waModal) {
+        waModal.classList.remove("open");
+      }
+    });
+
+    waDirectForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("waName").value.trim();
+      const car = document.getElementById("waCarSelect").value;
+      const msg = document.getElementById("waMsgText").value.trim();
+
+      const fullMsg =
+        `Hi Maple Rent A Car,\n` +
+        (name ? `Name: ${name}\n` : "") +
+        `Selected: ${car}\n` +
+        `Message: ${msg}`;
+
+      window.open(`https://wa.me/971522105957?text=${encodeURIComponent(fullMsg)}`, "_blank");
+      waModal.classList.remove("open");
+    });
+
+    // Image fallback chain
+    document.querySelectorAll(".car-card img[data-fallbacks]").forEach(img => {
+      const list = img.getAttribute("data-fallbacks").split(",").map(s => s.trim()).filter(Boolean);
+      let idx = 0;
+      img.addEventListener("error", () => {
+        if (idx < list.length) {
+          img.src = list[idx++];
+        }
+      });
+    });
+
+    // Type filter (All / Sedan / SUV / 7 Seater / Economy)
+    const typeBtns = document.querySelectorAll("#typeFilters .filter-btn");
+    const carCards = document.querySelectorAll(".car-card");
+
+    typeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        typeBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const activeType = btn.getAttribute("data-type");
+
+        carCards.forEach(card => {
+          const categories = (card.getAttribute("data-category") || "").split(" ");
+          card.style.display = (activeType === "all" || categories.includes(activeType)) ? "flex" : "none";
+        });
+      });
+    });
+
+    // Header active link
+    const navLinks = document.querySelectorAll("#topNav a[data-nav]");
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.forEach(l => l.classList.remove("active-link"));
+        link.classList.add("active-link");
+      });
+    });
+
+    // Inquiry form -> WhatsApp message
+    const inquiryForm = document.getElementById("inquiryForm");
+    if (inquiryForm) {
+      inquiryForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("fullName").value.trim();
+        const phone = document.getElementById("phoneNum").value.trim();
+        const email = document.getElementById("emailAddr").value.trim();
+        const type = document.getElementById("inquiryType").value;
+        const pickup = document.getElementById("pickupDate").value;
+        const ret = document.getElementById("returnDate").value;
+        const msg = document.getElementById("messageBox").value.trim();
+
+        const text =
+          `Hi Maple Rent A Car,%0A` +
+          `Name: ${encodeURIComponent(name)}%0A` +
+          `Phone: ${encodeURIComponent(phone)}%0A` +
+          (email ? `Email: ${encodeURIComponent(email)}%0A` : "") +
+          `Inquiry Type: ${encodeURIComponent(type)}%0A` +
+          (pickup ? `Pick-up Date: ${encodeURIComponent(pickup)}%0A` : "") +
+          (ret ? `Return Date: ${encodeURIComponent(ret)}%0A` : "") +
+          (msg ? `Message: ${encodeURIComponent(msg)}` : "");
+
+        window.open(`https://wa.me/971522105957?text=${text}`, "_blank");
+      });
+    }
+  </script>
+
+</body>
+</html>
